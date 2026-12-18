@@ -105,8 +105,26 @@ multicast, reserved IPv4, link-local (including 169.254.169.254), private IPv6, 
 the Azure platform address 168.63.129.16. The complete 6to4 (2002::/16), Teredo
 (2001::/32), well-known NAT64 (64:ff9b::/96) and local-use NAT64 (64:ff9b:1::/48)
 prefixes are refused. IPv4-mapped IPv6 is checked as its embedded IPv4 address.
-Locally configured translation prefixes and public addresses routed to private
-services are outside what an address list can reliably identify.
+IPv4-compatible IPv6 (::/96), deprecated site-local IPv6 (fec0::/10), the IPv6
+discard prefix (100::/64), the IETF protocol block (192.0.0.0/24) and the
+benchmarking range (198.18.0.0/15) are refused too, also when a name resolves to
+them. A relay behind a DNS proxy that answers every name with a 198.18.x.x address
+(a "fake IP" mode) cannot see where a request really goes, so it refuses them all.
+
+Public addresses that lead back into your own network are refused too: every
+address of this machine's network interfaces, the IPv6 /64 around each of its
+global addresses (where the other devices on an IPv6 home network live), a public
+IPv4 network of /24 or smaller on an interface, and the public exit address the
+self-check found (from inside, many routers answer their own public address with
+their admin pages). The exit address is known only after a self-check has run
+inside the running relay: the check on the settings page, or the Android app's.
+A headless relay (a server, the container image, the Home Assistant add-on) does
+not learn it, because `-check` runs as a separate process and its result ends with
+it. Where the system does not let an app list its interfaces (Android),
+only the exit address is added. A relay inside a container sees the container's
+interfaces, not the host's.
+Locally configured translation prefixes and other public addresses routed to
+private services are outside what an address list can reliably identify.
 
 Names `localhost` and suffixes `.local`, `.internal`, `.localdomain`, `.lan` and
 `.home` are refused before resolution. Other names and numeric spellings must

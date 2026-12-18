@@ -2,6 +2,10 @@ module github.com/pagecrawl/pagecrawl-relay
 
 go 1.22
 
+// A minimum, not a pin: a newer local Go still builds it. Release builds use this version,
+// which carries standard library security fixes.
+toolchain go1.27.3
+
 require github.com/gorilla/websocket v1.5.3
 
 require (

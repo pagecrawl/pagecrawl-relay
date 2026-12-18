@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.1.14
+
+- **Your own network stays out of reach.** The relay now refuses public addresses that
+  lead back into the network it runs on: the addresses of this machine's network
+  interfaces, the IPv6 /64 around each of its global addresses, a public IPv4 network
+  of /24 or smaller on an interface, and the public exit address found by a self-check
+  inside the running relay (from inside, many routers answer their own public address
+  with their admin pages). A headless relay does not learn its exit address; see
+  [SECURITY.md](SECURITY.md) for the details.
+- More reserved ranges are refused, also when a name resolves to them: IPv4-compatible
+  IPv6 (::/96), site-local IPv6 (fec0::/10), the IPv6 discard prefix (100::/64), the
+  IETF protocol block (192.0.0.0/24) and the benchmarking range (198.18.0.0/15).
+- If the relay's machine uses a DNS proxy in "fake IP" mode, which answers every name
+  with a 198.18.x.x address, the relay cannot see where a request really goes and now
+  refuses it. Turn that mode off for the relay's machine.
+- Build all release downloads and the Docker image with Go 1.27.3, which includes
+  standard library security fixes.
+- The release workflows use actions pinned to exact commits.
+
 ## v0.1.13
 
 - Add a privacy policy link to the Android app, available before adding a relay key

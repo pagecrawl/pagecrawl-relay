@@ -32,8 +32,9 @@ func RunDoctor(cfg Config) []CheckResult {
 	return RunDoctorContext(context.Background(), cfg)
 }
 
-// RunDoctorContext runs the checks without recording anything. Use Client.RunDoctor
-// to have the exit address the check discovers kept for the status display.
+// RunDoctorContext runs the checks without a State, so nothing reaches a status
+// display. The exit address it finds is still added to the addresses the guard
+// refuses in this process. Use Client.RunDoctor to also keep it for the status display.
 func RunDoctorContext(parent context.Context, cfg Config) []CheckResult {
 	return runDoctor(parent, cfg, nil)
 }
@@ -112,6 +113,11 @@ func runDoctor(parent context.Context, cfg Config, state *State) []CheckResult {
 	// that learns something worth keeping: the status display has no other way to
 	// know the address, because nothing else asks an outside service what it sees.
 	result, ip := exitAddressCheck(ctx)
+	if ip != "" {
+		// The guard refuses it from now on: from inside, the router answers its
+		// own public address with its admin pages.
+		rememberExitAddress(ip)
+	}
 	if ip != "" && state != nil {
 		state.SetExitIP(ip)
 	}

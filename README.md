@@ -58,7 +58,7 @@ other LAN destinations remain blocked.
 For business monitoring, [Enterprise or Ultimate](https://pagecrawl.io/pricing)
 and their included managed connection options are usually simpler than
 maintaining your own device. Relay remains available on every plan when you need
-your own connection. See the [connection guide](https://pagecrawl.io/help/features/article/residential-proxies)
+your own connection. See the [connection guide](https://pagecrawl.io/help/troubleshooting/article/residential-proxies)
 for the available options.
 
 ---
@@ -583,7 +583,7 @@ is billed separately at $10/GB. Compare your own running costs with the connecti
 option you would actually use, rather than assuming every managed check incurs a
 bandwidth charge.
 
-See the [connection guide](https://pagecrawl.io/help/features/article/residential-proxies)
+See the [connection guide](https://pagecrawl.io/help/troubleshooting/article/residential-proxies)
 for the distinction and the [bandwidth calculator](https://pagecrawl.io/residential-proxies#cost-calculator)
 to estimate optional Web Unblocker usage. Normal page and check limits apply to
 Relay and managed connections alike.
@@ -619,7 +619,7 @@ service's environment is never overridden by a stale desktop config.
 
 ## Build
 
-Run these commands from the root of this repository. Releases use Go 1.27.2.
+Run these commands from the root of this repository. Releases use Go 1.27.3.
 The settings page and its branding
 are embedded from `settings.html`; rebuild the client after editing that file.
 No separate frontend build is needed.
