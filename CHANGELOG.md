@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.15
+
+- Build all release downloads and the Docker image with Go 1.27.5, which fixes further
+  standard library vulnerabilities. The v0.1.14 release builds were not published; this
+  release carries its changes, listed below.
+
 ## v0.1.14
 
 - **Your own network stays out of reach.** The relay now refuses public addresses that

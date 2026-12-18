@@ -619,7 +619,7 @@ service's environment is never overridden by a stale desktop config.
 
 ## Build
 
-Run these commands from the root of this repository. Releases use Go 1.27.3.
+Run these commands from the root of this repository. Releases use Go 1.27.5.
 The settings page and its branding
 are embedded from `settings.html`; rebuild the client after editing that file.
 No separate frontend build is needed.

@@ -4,7 +4,7 @@ go 1.22
 
 // A minimum, not a pin: a newer local Go still builds it. Release builds use this version,
 // which carries standard library security fixes.
-toolchain go1.27.3
+toolchain go1.27.5
 
 require github.com/gorilla/websocket v1.5.3
 
